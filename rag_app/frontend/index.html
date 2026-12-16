@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ассистент по ЕГЭ/ОГЭ по информатике</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <h1>Ассистент по ЕГЭ/ОГЭ по информатике</h1>
+      <p class="app__subtitle" id="pipeline-info">RAG: гибридный поиск, реранкинг, трансформация запроса</p>
+    </header>
+
+    <main class="app__main">
+      <section class="ask">
+        <textarea id="question-input" rows="2"
+          placeholder="Например: Какой элемент содержания проверяет задание 16?"></textarea>
+        <button id="ask-button">Спросить</button>
+      </section>
+
+      <section class="controls">
+        <div class="controls__row">
+          <label for="source-filter">Документ</label>
+          <select id="source-filter">
+            <option value="">Все документы</option>
+          </select>
+          <label class="checkbox-label"><input type="checkbox" id="opt-transform" checked /> трансформация запроса</label>
+          <label class="checkbox-label"><input type="checkbox" id="opt-hybrid" checked /> гибридный поиск</label>
+          <label class="checkbox-label"><input type="checkbox" id="opt-rerank" checked /> реранкинг</label>
+        </div>
+      </section>
+
+      <section id="status" class="status" hidden></section>
+      <section id="answer" class="answer" hidden></section>
+      <section id="trace" class="trace" hidden></section>
+      <section id="results" class="results"></section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
